@@ -422,11 +422,12 @@ export function typeAliasFromTypeAliasNode(typeAliasNode, context) {
         breakPoint = null,
         type = typeFromTypeAliasNode(typeAliasNode, context),
         typePrefix = typePrefixFromTypeAliasNode(typeAliasNode, context),
-        prefixedType = prefixedTypeFromTypeAliasNode(typeAliasNode, context);
+        prefixedType = prefixedTypeFromTypeAliasNode(typeAliasNode, context),
+        aliasedType = aliasedTypeFromTypeAliasNode(typeAliasNode, context);
 
   context = null;
 
-  const typeAlias = new TypeAlias(context, string, node, breakPoint, type, typePrefix, prefixedType);
+  const typeAlias = new TypeAlias(context, string, node, breakPoint, type, typePrefix, prefixedType, aliasedType);
 
   return typeAlias;
 }
@@ -1616,6 +1617,12 @@ export function suppositionsFromSubproofNode(subproofNode, context) {
         suppositions = suppositionsFromSuppositionNodes(suppositionNodes, context);
 
   return suppositions;
+}
+
+export function aliasedTypeFromTypeAliasNode(typeAliasNode, context) {
+  const aliasedType = null;
+
+  return aliasedType;
 }
 
 export function statementFromSuppositionNode(suppositionNode, context) {

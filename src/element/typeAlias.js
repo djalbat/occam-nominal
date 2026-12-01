@@ -6,20 +6,20 @@ import { Element, breakPointUtilities, continuationUtilities } from "occam-langu
 import { define } from "../elements";
 import { instantiate } from "../utilities/context";
 import { instantiateTypeAlias } from "../process/instantiate";
-import { typePrefixFromTypeAliasNode } from "../utilities/element";
-import { typeFromJSON, typeToTypeJSON, prefixedTypeFromJSON, typePrefixToTypePrefixJSON, prefixedTypeToPrefixedTypeJSON } from "../utilities/json";
+import { typeFromJSON, typeToTypeJSON, aliasedTypeFromJSON, aliasedTypeToAliasedTypeJSON } from "../utilities/json";
 
 const { all } = continuationUtilities,
       { first } = arrayUtilities,
       { unbreakable } = breakPointUtilities;
 
 export default define(class TypeAlias extends Element {
-  constructor(context, string, node, breakPoint, type, typePrefix, prefixedType) {
+  constructor(context, string, node, breakPoint, type, typePrefix, prefixedType, aliasedType) {
     super(context, string, node, breakPoint);
 
     this.type = type;
     this.typePrefix = typePrefix;
     this.prefixedType = prefixedType;
+    this.aliasedType = aliasedType;
   }
 
   getType() {
@@ -34,10 +34,8 @@ export default define(class TypeAlias extends Element {
     return this.prefixedType;
   }
 
-  getTypeName() {
-    const typeName = this.type.getName();
-
-    return typeName;
+  getAliasedType() {
+    return this.aliasedType;
   }
 
   getTypeAliasNode() {
@@ -47,19 +45,77 @@ export default define(class TypeAlias extends Element {
     return typeAliasNode;
   }
 
-  isImplicit() { return this.node.isImplicit(); }
+  getTypeName() {
+    const typeName = this.type.getName();
+
+    return typeName;
+  }
+
+  getTypePrefixName() {
+    let typePrefixName = null;
+
+    const explicit = this.isExplicit();
+
+    if (explicit) {
+      typePrefixName = this.typePrefix.getName();
+    }
+
+    return typePrefixName;
+  }
+
+  getPrefixedTypeName() {
+    let prefixedTypeName = null;
+
+    const expolicit = this.isExplicit();
+
+    if (expolicit) {
+      prefixedTypeName = this.prefixedType.getName();
+    }
+
+    return prefixedTypeName;
+  }
+
+  getAliasedTypeName() {
+    let aliasedTypeName = null;
+
+    const implicit = this.isImplicit();
+
+    if (implicit) {
+      const typeName = this.getTypeName();
+
+      aliasedTypeName = typeName; ///
+    }
+
+    return aliasedTypeName;
+  }
+
+  getPrefixedAliasedTypeName() {
+    let prefixedAliasedTypeName = null;
+
+    const expolicit = this.isExplicit();
+
+    if (expolicit) {
+      const typePrefixName = this.getTypePrefixName(),
+            prefixedTypeName = this.getPrefixedTypeName();
+
+      prefixedAliasedTypeName = `${typePrefixName}${prefixedTypeName}`;
+    }
+
+    return prefixedAliasedTypeName;
+  }
+
+  isImplicit() {
+    const typeAliasNode = this.getTypeAliasNode(),
+          implicit = typeAliasNode.isImplicit();
+
+    return implicit;
+  }
 
   isExplicit() {
     const implicit = this.isImplicit(),
           explicit = !implicit; ///
 
     return explicit;
-  }
-
-  getAliasedType() {
-    const aliasedType = this.type;
-
-    return aliasedType;
   }
 
   compareTypeName(typeName) {
@@ -80,13 +136,13 @@ export default define(class TypeAlias extends Element {
 
     const implicit = this.isImplicit(),
           verifyType = this.verifyType.bind(this),
-          verifyImplicitType = this.verifyImplicitType.bind(this),
-          verifyExplicitType = this.verifyExplicitType.bind(this);
+          verifyImplicitAliasedType = this.verifyImplicitAliasedType.bind(this),
+          verifyExplicitAliasedType = this.verifyExplicitAliasedType.bind(this);
 
     return all([
       verifyType,
-      verifyImplicitType,
-      verifyExplicitType
+      verifyImplicitAliasedType,
+      verifyExplicitAliasedType
     ], implicit, context, (implicit, context, back) => {
       context.debug(`...verified the '${typeAliasString}' type alias.`);
 
@@ -131,84 +187,67 @@ export default define(class TypeAlias extends Element {
     return forward(implicit, context, back);
   }
 
-  verifyImplicitType(implicit, context, forward, back) {
+  verifyImplicitAliasedType(implicit, context, forward, back) {
     if (!implicit) {
       return forward(implicit, context, back);
     }
 
-    const typeAliasString = this.getString();  ///
+    const aliasedTypeName = this.getAliasedTypeName(),
+          typeAliasString = this.getString(),  ///
+          aliasedTypeString = aliasedTypeName;  ///
 
-    context.trace(`Verifying the '${typeAliasString}' type alias's implicit type...`);
+    context.trace(`Verifying the '${typeAliasString}' type alias's '${aliasedTypeString}' implicit aliased type...`);
 
-    const typeName = this.getTypeName(),
-          includeRelease = true,
+    const includeRelease = true,
           includeDependencies = true,
-          types = context.findTypesByTypeName(typeName, includeRelease, includeDependencies),
-          typesLength = types.length;
+          aliasedTypes = context.findTypesByTypeName(aliasedTypeName, includeRelease, includeDependencies),
+          aliasedTypesLength = aliasedTypes.length;
 
-    if (typesLength === 0) {
-      context.trace(`The '${typeAliasString}' type alias's implicit type is not presenet globally.`);
-
-      return back();
-    }
-
-    if (typesLength > 1) {
-      context.trace(`The '${typeAliasString}' type alias's implicit type is ambiguous globally.`);
+    if (aliasedTypesLength === 0) {
+      context.trace(`The '${typeAliasString}' type alias's '${aliasedTypeString}' implicit aliased type is notn present.`);
 
       return back();
     }
 
-    const firstType = first(types),
-          type = firstType; ///
+    if (aliasedTypesLength > 1) {
+      context.trace(`The '${typeAliasString}' type alias's '${aliasedTypeString}' implicit aliased type is ambiguous.`);
 
-    this.type = type; ///
+      return back();
+    }
 
-    context.debug(`...verified the '${typeAliasString}' type alias's implicit type...`);
+    const firstAliasedType = first(aliasedTypes);
+
+    this.aliasedType = firstAliasedType;  ///
+
+    context.debug(`...verified the '${typeAliasString}' type alias's '${aliasedTypeString}' implicit aliased type.`);
 
     return forward(implicit, context, back);
   }
 
-  verifyExplicitType(implicit, context, forward, back) {
+  verifyExplicitAliasedType(implicit, context, forward, back) {
     if (implicit) {
       return forward(implicit, context, back);
     }
 
-    const typeAliasString = this.getString();  ///
+    const prefixedAliasedTypeName = this.getPrefixedAliasedTypeName(),
+          typeAliasString = this.getString(),  ///
+          aliasedTypeString = prefixedAliasedTypeName;  ///
 
-    context.trace(`Verifying the '${typeAliasString}' type alias's explicit type...`);
+    context.trace(`Verifying the '${typeAliasString}' type alias's '${aliasedTypeString}' explicit aliased type...`);
 
-    const typePrefixed = this.type.isPrefixed();
-
-    if (!typePrefixed) {
-      context.trace(`The '${typeAliasString}' type alias's explicit type is not prefixed.`);
-
-      return back();
-    }
-
-    const prefixedTypeName = this.type.getPrefixedTypeName(),
-          includeRelease = true,
+    const includeRelease = true,
           includeDependencies = true,
-          types = context.findTypesByPrefixedTypeName(prefixedTypeName, includeRelease, includeDependencies),
-          typesLength = types.length;
+          aliasedType = context.findTypeByPrefixedTypeName(prefixedAliasedTypeName, includeRelease, includeDependencies);
 
-    if (typesLength === 0) {
-      context.trace(`The '${typeAliasString}' type alias's explicit type is not present globally.`);
-
-      return back();
-    }
-
-    if (typesLength > 1) {
-      context.trace(`The '${typeAliasString}' type alias's explicit type is ambiguous globally.`);
+    if (aliasedType === null) {
+      context.trace(`The '${typeAliasString}' type alias is not present.`);
 
       return back();
     }
 
-    const firstType = first(types),
-          type = firstType; ///
+    this.aliasedType = aliasedType;
 
-    this.type = type; ///
-
-    context.debug(`...verified the '${typeAliasString}' type alias's explicittype.`);
+    context.debug(`...verified the '${typeAliasString}' type alias's '${aliasedTypeString}' expliti aliased type.`);
 
     return forward(implicit, context, back);
   }
@@ -218,17 +257,14 @@ export default define(class TypeAlias extends Element {
 
     const string = this.getString(),
           typeJSON = typeToTypeJSON(this.type),
-          typePrefixJSON = typePrefixToTypePrefixJSON(this.type),
-          prefixedTypeJSON = prefixedTypeToPrefixedTypeJSON(this.type),
+          aliasedTypeJSON = aliasedTypeToAliasedTypeJSON(this.aliasedType),
           type = typeJSON,  ///
-          typePrefix = typePrefixJSON,  ///
-          prefixedType = prefixedTypeJSON;  ///
+          aliasedType = aliasedTypeJSON;  ///
 
     json = {
       string,
       type,
-      typePrefix,
-      prefixedType
+      aliasedType
     };
 
     return json;
@@ -245,12 +281,13 @@ export default define(class TypeAlias extends Element {
             node = typeAliasNode, ///
             breakPoint = null,
             type = typeFromJSON(json, context),
-            typePrefix = typePrefixFromTypeAliasNode(typeAliasNode, context),
-            prefixedType = prefixedTypeFromJSON(json, context);
+            typePrefix = null,
+            prefixedType = null,
+            aliasedType = aliasedTypeFromJSON(json, context);
 
       context = null; ///
 
-      typeAlias = new TypeAlias(context, string, node, breakPoint, type, typePrefix, prefixedType);
+      typeAlias = new TypeAlias(context, string, node, breakPoint, type, typePrefix, prefixedType, aliasedType);
     }, context);
 
     return typeAlias;

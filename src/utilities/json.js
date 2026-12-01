@@ -98,20 +98,17 @@ export function provisionalFromJSON(json, context) {
   return provisional;
 }
 
-export function prefixedTypeFromJSON(json, context) {
-  let { prefixedType } = json;
+export function aliasedTypeFromJSON(json, context) {
+  let { aliasedType } = json;
 
-  if (prefixedType !== null) {
-    json = prefixedType;  ///
+  json = aliasedType;  ///
 
-    const { name } = json,
-          prefixName = null,
-          type = findTypeByNameAndPrefixName(name, prefixName, context);
+  const { name, prefixName } = json,
+        type = findTypeByNameAndPrefixName(name, prefixName, context);
 
-    prefixedType = type;  ///
-  }
+  aliasedType = type;  ///
 
-  return prefixedType;
+  return aliasedType;
 }
 
 export function mnemicContextFromJSON(json, context) {
@@ -746,32 +743,17 @@ export function conclusionToConclusionJSON(conclusion) {
   return conclusionJSON;
 }
 
-export function typePrefixToTypePrefixJSON(typePrefix) {
-  let typePrefixJSON = null;
-
-  if (typePrefix !== null) {
-    typePrefixJSON = typePrefix.toJSON();
-  }
-
-  return typePrefixJSON;
-}
-
 export function provisionalToProvisionalJSON(provisional) {
   const provisionalJSON = provisional;  ///
 
   return provisionalJSON;
 }
 
-export function prefixedTypeToPrefixedTypeJSON(prefixedType) {
-  let prefixedTypeJSON = null;
+export function aliasedTypeToAliasedTypeJSON(aliasedType) {
+  const abridged = true,
+        aliasedTypeJSON = aliasedType.toJSON(abridged);
 
-  if (prefixedType !== null) {
-    const abridged = true;
-
-    prefixedTypeJSON = prefixedType.toJSON(abridged);
-  }
-
-  return prefixedTypeJSON;
+  return aliasedTypeJSON;
 }
 
 export function mnemicContextToMnemicContextJSON(mnemicContext) {
