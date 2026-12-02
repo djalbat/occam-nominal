@@ -186,7 +186,7 @@ export default define(class TypeAlias extends Element {
   }
 
   verifyImplicitAliasedType(context, forward, back) {
-    const implicit = this.isExplicit();
+    const implicit = this.isImplicit();
 
     if (!implicit) {
       return forward(context, back);

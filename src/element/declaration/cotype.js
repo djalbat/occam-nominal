@@ -73,19 +73,22 @@ export default define(class CotypeDeclaration extends Declaration {
       verifyTypePrefix,
       verifyPropertyDeclaratisons
     ], superTypes, context, (superTypes, context, back) => {
-      const properties = this.getProperties(),
+      const closed = false,
+            properties = this.getProperties(),
             typePrefix = context.getTypePrefix(),
             prefixName = (typePrefix !== null) ?
                            typePrefix.getPrefixName() :
                              null;
 
-      this.type.setProvisional(this.provisional);
+      this.type.setClosed(closed);
 
       this.type.setProperties(properties);
 
       this.type.setPrefixName(prefixName);
 
       this.type.setSuperTypes(superTypes);
+
+      this.type.setProvisional(this.provisional);
 
       context.addType(this.type);
 

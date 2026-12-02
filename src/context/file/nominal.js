@@ -503,7 +503,7 @@ export default class NominalFileContext extends FileContext {
 
         return true;
       }
-    })
+    });
 
     return aliasedType;
   }
