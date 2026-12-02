@@ -2,14 +2,21 @@
 
 import { NonTerminalNode } from "occam-languages";
 
-import { TYPE_RULE_NAME, TYPE_PREFIX_RULE_NAME } from "../ruleNames";
+import { TYPE_RULE_NAME, PREFIXED_TYPE_RULE_NAME } from "../ruleNames";
 
 export default class TypeAliasNode extends NonTerminalNode {
   isImplicit() {
-    const typePrefixNode = this.getTypePrefixNode(),
-          implicit = (typePrefixNode === null);
+    const prefixedTypeNode = this.getPrefixedTypeNode(),
+          implicit = (prefixedTypeNode === null);
 
     return implicit;
+  }
+
+  isExplicit() {
+    const prefixedTypeNode = this.getPrefixedTypeNode(),
+          explicit = (prefixedTypeNode !== null);
+
+    return explicit;
   }
 
   getTypeName() {
@@ -19,45 +26,48 @@ export default class TypeAliasNode extends NonTerminalNode {
     return typeName;
   }
 
+  getPrefixedTypeName() {
+    let prefixedTypeName = null;
+
+    const explicit = this.isExplicit();
+
+    if (explicit) {
+      const prefixedTypeNode = this.getPrefixedTypeNode(),
+            typeName = prefixedTypeNode.getTypeName();
+
+      prefixedTypeName = typeName;  ///
+    }
+
+    return prefixedTypeName;
+  }
+
+  getPrefixedTypePrefix() {
+    let prefixedTypePrefix = null;
+
+    const explicit = this.isExplicit();
+
+    if (explicit) {
+      const prefixedTypeNode = this.getPrefixedTypeNode(),
+            typePrefix = prefixedTypeNode.getTypePrefix();
+
+      prefixedTypePrefix = typePrefix;  ///
+    }
+
+    return prefixedTypePrefix;
+  }
+
   getTypeNode() {
-    const firstTypeNode = this.getFirstTypeNode(),
-          typeNode = firstTypeNode; ///
+    const ruleName = TYPE_RULE_NAME,
+          typeNode = this.getNodeByRuleName(ruleName);
 
     return typeNode;
   }
 
   getPrefixedTypeNode() {
-    let prefixedTypeNode = null;
-
-    const firstTypeNode = this.getFirstTypeNode(),
-          lastTypeNode = this.getLastTypeNode();
-
-    if (firstTypeNode !== lastTypeNode) {
-      prefixedTypeNode = lastTypeNode;  ///
-    }
+    const ruleName = PREFIXED_TYPE_RULE_NAME,
+          prefixedTypeNode = this.getNodeByRuleName(ruleName);
 
     return prefixedTypeNode;
-  }
-
-  getTypePrefixNode() {
-    const ruleName = TYPE_PREFIX_RULE_NAME,
-          typePrefixNode = this.getNodeByRuleName(ruleName);
-
-    return typePrefixNode;
-  }
-
-  getFirstTypeNode() {
-    const ruleName = TYPE_RULE_NAME,
-          firstTypeNode = this.getFirstNodeByRuleName(ruleName);
-
-    return firstTypeNode;
-  }
-
-  getLastTypeNode() {
-    const ruleName = TYPE_RULE_NAME,
-          lastTypeNode = this.getLastNodeByRuleName(ruleName);
-
-    return lastTypeNode;
   }
 
   static fromRuleNameChildNodesPrecedenceAndOpacity(ruleName, childNodes, precedence, opacity) { return NonTerminalNode.fromRuleNameChildNodesPrecedenceAndOpacity(TypeAliasNode, ruleName, childNodes, precedence, opacity); }

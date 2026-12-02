@@ -13,21 +13,16 @@ const { all } = continuationUtilities,
       { unbreakable } = breakPointUtilities;
 
 export default define(class TypeAlias extends Element {
-  constructor(context, string, node, breakPoint, type, typePrefix, prefixedType, aliasedType) {
+  constructor(context, string, node, breakPoint, type, prefixedType, aliasedType) {
     super(context, string, node, breakPoint);
 
     this.type = type;
-    this.typePrefix = typePrefix;
     this.prefixedType = prefixedType;
     this.aliasedType = aliasedType;
   }
 
   getType() {
     return this.type;
-  }
-
-  getTypePrefix() {
-    return this.typePrefix;
   }
 
   getPrefixedType() {
@@ -45,22 +40,24 @@ export default define(class TypeAlias extends Element {
     return typeAliasNode;
   }
 
+  isImplicit() {
+    const typeAliasNode = this.getTypeAliasNode(),
+          implicit = typeAliasNode.isImplicit();
+
+    return implicit;
+  }
+
+  isExplicit() {
+    const typeAliasNode = this.getTypeAliasNode(),
+          explicit = typeAliasNode.isExplicit();
+
+    return explicit;
+  }
+
   getTypeName() {
     const typeName = this.type.getName();
 
     return typeName;
-  }
-
-  getTypePrefixName() {
-    let typePrefixName = null;
-
-    const explicit = this.isExplicit();
-
-    if (explicit) {
-      typePrefixName = this.typePrefix.getName();
-    }
-
-    return typePrefixName;
   }
 
   getPrefixedTypeName() {
@@ -69,10 +66,26 @@ export default define(class TypeAlias extends Element {
     const expolicit = this.isExplicit();
 
     if (expolicit) {
-      prefixedTypeName = this.prefixedType.getName();
+      const typeAliasNode = this.getTypeAliasNode();
+
+      prefixedTypeName = typeAliasNode.getPrefixedTypeName();
     }
 
     return prefixedTypeName;
+  }
+
+  getPrefixedTypePrefix() {
+    let prefixedTypePrefix = null;
+
+    const expolicit = this.isExplicit();
+
+    if (expolicit) {
+      const typeAliasNode = this.getTypeAliasNode();
+
+      prefixedTypePrefix = typeAliasNode.getPrefixedTypePrefix();
+    }
+
+    return prefixedTypePrefix;
   }
 
   getAliasedTypeName() {
@@ -95,27 +108,13 @@ export default define(class TypeAlias extends Element {
     const expolicit = this.isExplicit();
 
     if (expolicit) {
-      const typePrefixName = this.getTypePrefixName(),
-            prefixedTypeName = this.getPrefixedTypeName();
+      const prefixedTypeName = this.getPrefixedTypeName(),
+            prefixedTypePrefix = this.getPrefixedTypePrefix();
 
-      prefixedAliasedTypeName = `${typePrefixName}${prefixedTypeName}`;
+      prefixedAliasedTypeName = `${prefixedTypePrefix}${prefixedTypeName}`;
     }
 
     return prefixedAliasedTypeName;
-  }
-
-  isImplicit() {
-    const typeAliasNode = this.getTypeAliasNode(),
-          implicit = typeAliasNode.isImplicit();
-
-    return implicit;
-  }
-
-  isExplicit() {
-    const implicit = this.isImplicit(),
-          explicit = !implicit; ///
-
-    return explicit;
   }
 
   compareTypeName(typeName) {
@@ -240,7 +239,7 @@ export default define(class TypeAlias extends Element {
           aliasedType = context.findTypeByPrefixedTypeName(prefixedAliasedTypeName, includeRelease, includeDependencies);
 
     if (aliasedType === null) {
-      context.trace(`The '${typeAliasString}' type alias is not present.`);
+      context.trace(`The '${typeAliasString}' type alias's '${aliasedTypeString}' explicit aliased type is not present.`);
 
       return back();
     }
@@ -281,13 +280,12 @@ export default define(class TypeAlias extends Element {
             node = typeAliasNode, ///
             breakPoint = null,
             type = typeFromJSON(json, context),
-            typePrefix = null,
             prefixedType = null,
             aliasedType = aliasedTypeFromJSON(json, context);
 
       context = null; ///
 
-      typeAlias = new TypeAlias(context, string, node, breakPoint, type, typePrefix, prefixedType, aliasedType);
+      typeAlias = new TypeAlias(context, string, node, breakPoint, type, prefixedType, aliasedType);
     }, context);
 
     return typeAlias;

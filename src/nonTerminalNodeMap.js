@@ -50,6 +50,7 @@ import ConstructorNode from "./node/constructor";
 import TheoremBodyNode from "./node/body/theorem";
 import AxiomHeaderNode from "./node/header/axiom";
 import LemmaHeaderNode from "./node/header/lemma";
+import PrefixedTypeNode from "./node/prefixedType";
 import MetaArgumentNode from "./node/metaArgument";
 import MetavariableNode from "./node/metavariable";
 import SchemaHeaderNode from "./node/header/schema";
@@ -137,6 +138,7 @@ import {
   SCHEMA_HEADER_RULE_NAME,
   QUALIFICATION_RULE_NAME,
   META_ARGUMENT_RULE_NAME,
+  PREFIXED_TYPE_RULE_NAME,
   THEOREM_HEADER_RULE_NAME,
   SUB_DERIVATION_RULE_NAME,
   TYPE_ASSERTION_RULE_NAME,
@@ -217,6 +219,7 @@ const NonTerminalNodeMap = {
   [LEMMA_HEADER_RULE_NAME]: LemmaHeaderNode,
   [THEOREM_BODY_RULE_NAME]: TheoremBodyNode,
   [METAVARIABLE_RULE_NAME]: MetavariableNode,
+  [PREFIXED_TYPE_RULE_NAME]: PrefixedTypeNode,
   [META_ARGUMENT_RULE_NAME]: MetaArgumentNode,
   [SCHEMA_HEADER_RULE_NAME]: SchemaHeaderNode,
   [QUALIFICATION_RULE_NAME]: QualificationNode,

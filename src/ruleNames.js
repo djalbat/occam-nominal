@@ -55,6 +55,7 @@ export const THEOREM_BODY_RULE_NAME = "theoremBody";
 export const METAVARIABLE_RULE_NAME = "metavariable";
 export const SCHEMA_HEADER_RULE_NAME = "schemaHeader";
 export const META_ARGUMENT_RULE_NAME = "metaArgument";
+export const PREFIXED_TYPE_RULE_NAME = "prefixedType";
 export const QUALIFICATION_RULE_NAME = "qualification";
 export const SUB_DERIVATION_RULE_NAME = "subDerivation";
 export const TYPE_ASSERTION_RULE_NAME = "typeAssertion";

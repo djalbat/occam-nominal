@@ -421,13 +421,12 @@ export function typeAliasFromTypeAliasNode(typeAliasNode, context) {
         string = context.nodeAsString(node),
         breakPoint = null,
         type = typeFromTypeAliasNode(typeAliasNode, context),
-        typePrefix = typePrefixFromTypeAliasNode(typeAliasNode, context),
         prefixedType = prefixedTypeFromTypeAliasNode(typeAliasNode, context),
         aliasedType = aliasedTypeFromTypeAliasNode(typeAliasNode, context);
 
   context = null;
 
-  const typeAlias = new TypeAlias(context, string, node, breakPoint, type, typePrefix, prefixedType, aliasedType);
+  const typeAlias = new TypeAlias(context, string, node, breakPoint, type, prefixedType, aliasedType);
 
   return typeAlias;
 }
@@ -1598,18 +1597,6 @@ export function linkFromSchemaAssertionNode(schemaAssertionNode, context) {
         link = linkFromLinkNode(linkNode, context);
 
   return link;
-}
-
-export function typePrefixFromTypeAliasNode(typePrefixAliasNode, context) {
-  let typePrefix = null;
-
-  const typePrefixNode = typePrefixAliasNode.getTypePrefixNode();
-
-  if (typePrefixNode !== null) {
-    typePrefix = typePrefixFromTypePrefixNode(typePrefixNode, context);
-  }
-
-  return typePrefix;
 }
 
 export function suppositionsFromSubproofNode(subproofNode, context) {
