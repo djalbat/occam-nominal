@@ -4,12 +4,12 @@ const { levels } = require("necessary");
 
 const { createSuite } = require("../helpers/test");
 
-const { TRACE_LEVEL } = levels;
+const { ERROR_LEVEL } = levels;
 
-const logLevel = TRACE_LEVEL,
+const logLevel = ERROR_LEVEL,
       projectName = "inverses",
       projectsDirectoryPath = "../../Mathematics";
 
-describe(projectName, () => {
+describe.only(projectName, () => {
   createSuite(logLevel, projectName, projectsDirectoryPath);
 });

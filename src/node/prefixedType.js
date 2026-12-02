@@ -32,8 +32,8 @@ export default class PrefixedTypeNode extends NonTerminalNode {
     return typeName;
   }
 
-  getTypePrefix() {
-    let typePrefix;
+  getPrefixName() {
+    let prefixName;
 
     const tokenType = TYPE_TOKEN_TYPE;
 
@@ -41,11 +41,18 @@ export default class PrefixedTypeNode extends NonTerminalNode {
       if (index === TYPE_PREFIX_INDEX) {
         const content = terminalNode.getContent();
 
-        typePrefix = content; ///
+        prefixName = content; ///
 
         return true;
       }
     }, tokenType);
+
+    return prefixName;
+  }
+
+  getTypePrefix() {
+    const prefixName = this.getPrefixName(),
+          typePrefix = prefixName;  ///
 
     return typePrefix;
   }

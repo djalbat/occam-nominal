@@ -133,8 +133,7 @@ export default define(class TypeAlias extends Element {
 
     context.trace(`Verifying the '${typeAliasString}' type alias...`);
 
-    const implicit = this.isImplicit(),
-          verifyType = this.verifyType.bind(this),
+    const verifyType = this.verifyType.bind(this),
           verifyImplicitAliasedType = this.verifyImplicitAliasedType.bind(this),
           verifyExplicitAliasedType = this.verifyExplicitAliasedType.bind(this);
 
@@ -142,7 +141,7 @@ export default define(class TypeAlias extends Element {
       verifyType,
       verifyImplicitAliasedType,
       verifyExplicitAliasedType
-    ], implicit, context, (implicit, context, back) => {
+    ], context, (context, back) => {
       context.debug(`...verified the '${typeAliasString}' type alias.`);
 
       return forward(context, back);
@@ -157,7 +156,7 @@ export default define(class TypeAlias extends Element {
     });
   });
 
-  verifyType(implicit, context, forward, back) {
+  verifyType(context, forward, back) {
     const typeAliasString = this.getString();  ///
 
     context.trace(`Verifying the '${typeAliasString}' type alias's type...`);
@@ -183,12 +182,14 @@ export default define(class TypeAlias extends Element {
 
     context.debug(`...verified the '${typeAliasString}' type alias's type.`);
 
-    return forward(implicit, context, back);
+    return forward(context, back);
   }
 
-  verifyImplicitAliasedType(implicit, context, forward, back) {
+  verifyImplicitAliasedType(context, forward, back) {
+    const implicit = this.isExplicit();
+
     if (!implicit) {
-      return forward(implicit, context, back);
+      return forward(context, back);
     }
 
     const aliasedTypeName = this.getAliasedTypeName(),
@@ -220,12 +221,14 @@ export default define(class TypeAlias extends Element {
 
     context.debug(`...verified the '${typeAliasString}' type alias's '${aliasedTypeString}' implicit aliased type.`);
 
-    return forward(implicit, context, back);
+    return forward(context, back);
   }
 
-  verifyExplicitAliasedType(implicit, context, forward, back) {
-    if (implicit) {
-      return forward(implicit, context, back);
+  verifyExplicitAliasedType(context, forward, back) {
+    const explicit = this.isExplicit();
+
+    if (!explicit) {
+      return forward(context, back);
     }
 
     const prefixedAliasedTypeName = this.getPrefixedAliasedTypeName(),
@@ -248,7 +251,7 @@ export default define(class TypeAlias extends Element {
 
     context.debug(`...verified the '${typeAliasString}' type alias's '${aliasedTypeString}' expliti aliased type.`);
 
-    return forward(implicit, context, back);
+    return forward(context, back);
   }
 
   toJSON() {

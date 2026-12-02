@@ -47,5 +47,11 @@ export default class TypeNode extends NonTerminalNode {
     return typeName;
   }
 
+  getPrefixName() {
+    const prefixName = null;
+
+    return prefixName;
+  }
+
   static fromRuleNameChildNodesPrecedenceAndOpacity(ruleName, childNodes, precedence, opacity) { return NonTerminalNode.fromRuleNameChildNodesPrecedenceAndOpacity(TypeNode, ruleName, childNodes, precedence, opacity); }
 }

@@ -149,11 +149,11 @@ export default define(class Type extends Element {
     return ancestorTypes;
   }
 
-  isStrict() {
+  isBare() {
     const prefixed = this.isPrefixed(),
-          strict = !prefixed;
+          bare = !prefixed;
 
-    return strict;
+    return bare;
   }
 
   isCotype() {
@@ -305,11 +305,11 @@ export default define(class Type extends Element {
     context.trace(`Valiading the '${typeString}' type...`);
 
     const type = null,
-          validateWhenStrict = this.validateWhenStrict.bind(this),
+          validateWhenBare = this.validateWhenBare.bind(this),
           validateWhenPrefixed = this.validateWhenPrefixed.bind(this);
 
     return all([
-      validateWhenStrict,
+      validateWhenBare,
       validateWhenPrefixed
     ], type, context, (type, context, back) => {
       context.debug(`...validated the '${typeString}' type.`);
@@ -326,16 +326,16 @@ export default define(class Type extends Element {
     });
   }
 
-  validateWhenStrict(type, context, forward, back) {
-    const strict = this.isStrict();
+  validateWhenBare(type, context, forward, back) {
+    const bare = this.isBare();
 
-    if (!strict) {
+    if (!bare) {
       return forward(type, context, back);
     }
 
     const typeString = this.getString();
 
-    context.trace(`Validating the '${typeString}' strict type...`);
+    context.trace(`Validating the '${typeString}' bare type...`);
 
     const typeName = this.name, ///
           baseType = baseTypeFromNothing(),
@@ -355,14 +355,14 @@ export default define(class Type extends Element {
         type = context.findTypeByTypeName(typeName, includeRelease, includeDependencies); ///
 
         if (type === null) {
-          context.trace(`The '${typeString}' strict type is not present locally.`);
+          context.trace(`The '${typeString}' bare type is not present locally.`);
 
           return back();
         }
       }
     }
 
-    context.debug(`...validated the '${typeString}' strict type.`);
+    context.debug(`...validated the '${typeString}' bare type.`);
 
     return forward(type, context, back);
   }
