@@ -191,12 +191,12 @@ export default define(class StatementSubstitution extends Substitution {
 
     context.trace(`Validating the '${statementSubstitutionString}' statement substitution's target statement...`);
 
-    const targetStatementSingular = this.targetStatement.isSingular();
+    const targetStatementBare = this.targetStatement.isBare();
 
-    if (!targetStatementSingular) {
+    if (!targetStatementBare) {
       const targetStatementString = this.targetStatement.getString();
 
-      context.debug(`The '${targetStatementString}' target statement is not singular.`);
+      context.debug(`The '${targetStatementString}' target statement is not bare.`);
 
       return back();
     }
@@ -273,13 +273,13 @@ export default define(class StatementSubstitution extends Substitution {
 
     return reconcile((specificContext) => {
       return generalStatement.unifyStatement(specificStatement, generalContext, specificContext, (generalContext, specificContext, back) => {
-        const singularNonTrivialDerivedSubstitution = specificContext.getSingularNonTrivialDerivedSubstitution();
+        const soleNonTrivialDerivedSubstitution = specificContext.getSoleNonTrivialDerivedSubstitution();
 
-        if (singularNonTrivialDerivedSubstitution === null) {
+        if (soleNonTrivialDerivedSubstitution === null) {
           return back();
         }
 
-        const substitution = singularNonTrivialDerivedSubstitution; ///
+        const substitution = soleNonTrivialDerivedSubstitution; ///
 
         return forward(substitution, context, back);
       }, back);

@@ -35,15 +35,8 @@ export default define(class Statement extends Element {
   }
 
   getMetavariableNode() {
-    let metavariableNode = null;
-
-    const singular = this.isSingular();
-
-    if (singular) {
-      const statementNode = this.getStatementNode();
-
-      metavariableNode = statementNode.getMetavariableNode();
-    }
+    const statementNode = this.getStatementNode(),
+          metavariableNode = statementNode.getMetavariableNode();
 
     return metavariableNode;
   }
@@ -51,12 +44,9 @@ export default define(class Statement extends Element {
   getMetavariableName() {
     let metavariableName = null;
 
-    const singular = this.isSingular();
+    const metavariableNode = this.getMetavariableNode();
 
-    if (singular) {
-      const statementNode = this.getStatementNode(),
-            metavariableNode = statementNode.getMetavariableNode();
-
+    if (metavariableNode !== null) {
       metavariableName = metavariableNode.getMetavariableName();
     }
 
@@ -92,24 +82,25 @@ export default define(class Statement extends Element {
     return equalTo;
   }
 
-  isSimple() {
-    const simple = (this.substitution === null);
+  isBare() {
+    const statementNode = this.getStatementNode(),
+          bare = statementNode.isBare();
 
-    return simple;
+    return  bare;
+  }
+
+  isSimple() {
+    const statementNode = this.getStatementNode(),
+      simple = statementNode.isSimple();
+
+    return  simple;
   }
 
   isComplex() {
-    const simple = this.isSimple(),
-          complex = !simple;
+    const bare = this.isBare(),
+          complex = !bare;
 
     return complex;
-  }
-
-  isSingular() {
-    const statementNode = this.getStatementNode(),
-          singular = statementNode.isSingular();
-
-    return singular;
   }
 
   isTermContained(term, context) {
@@ -149,9 +140,9 @@ export default define(class Statement extends Element {
   matchMetavariableNode(metavariableNode) {
     let metavariableNodeMatches = false;
 
-    const singular = this.isSingular();
+    const simple = this.isSimple();
 
-    if (singular) {
+    if (simple) {
       const metavariableNodeA = metavariableNode, ///
             statementNode = this.getStatementNode();
 
@@ -222,9 +213,9 @@ export default define(class Statement extends Element {
   compareParameter(parameter) {
     let comparesToParamter = false;
 
-    const singular = this.isSingular();
+    const simple = this.isSimple();
 
-    if (singular) {
+    if (simple) {
       const parameterName = parameter.getName();
 
       if (parameterName !== null) {

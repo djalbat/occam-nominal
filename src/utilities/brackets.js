@@ -72,9 +72,9 @@ function bracketedTermChildNodeFromTermNode(termNode, context) {
         termNodeMatchBracketedConstructorNode = termNode.match(bracketedConstructorTermNode, depth);
 
   if (termNodeMatchBracketedConstructorNode) {
-    const singularTermNode = termNode.getSingularTermNode();
+    const soltTermNode = termNode.getSoleTermNode();
 
-    bracketedTermChildNode = singularTermNode;  ///
+    bracketedTermChildNode = soltTermNode;  ///
   }
 
   return bracketedTermChildNode;
@@ -90,9 +90,9 @@ function bracketedStatementChildNodeFromStatementNode(statementNode, context) {
         statementNodeMatchBracketedCombinatorStatementNode = statementNode.match(bracketedCombinatorStatementnNode, depth);
 
   if (statementNodeMatchBracketedCombinatorStatementNode) {
-    const singularStatementNode = statementNode.getSingularStatementNode();
+    const soleStatementNode = statementNode.getSoleStatementNode();
 
-    bracketedStatementChildNode = singularStatementNode;  ///
+    bracketedStatementChildNode = soleStatementNode;  ///
   }
 
   return bracketedStatementChildNode;

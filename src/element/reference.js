@@ -57,9 +57,9 @@ export default define(class Reference extends Element {
   compareParameter(parameter) {
     let comparesToParamter = false;
 
-    const singular = this.isSingular();
+    const simple = this.isSimple();
 
-    if (singular) {
+    if (simple) {
       const parameterName = parameter.getName();
 
       if (parameterName !== null) {

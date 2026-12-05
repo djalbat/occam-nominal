@@ -1,8 +1,12 @@
 "use strict";
 
+import { arrayUtilities } from "necessary";
+
 import SubstitutionNode from "../../node/substitution";
 
 import { TERM_RULE_NAME } from "../../ruleNames";
+
+const { first, last } = arrayUtilities;
 
 export default class TermSubstitutionNode extends SubstitutionNode {
   getTargetTermNode() {
@@ -21,14 +25,16 @@ export default class TermSubstitutionNode extends SubstitutionNode {
 
   getLastTermNode() {
     const ruleName = TERM_RULE_NAME,
-          lastTermNode = this.getLastNodeByRuleName(ruleName);
+          termNodes = this.getNodesByRuleName(ruleName),
+          lastTermNode = last(termNodes);
 
     return lastTermNode;
   }
 
   getFirstTermNode() {
     const ruleName = TERM_RULE_NAME,
-          firstTermNode = this.getFirstNodeByRuleName(ruleName);
+          termNodes = this.getNodesByRuleName(ruleName),
+          firstTermNode = first(termNodes);
 
     return firstTermNode;
   }

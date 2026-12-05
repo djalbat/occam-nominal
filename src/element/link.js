@@ -64,9 +64,9 @@ export default define(class Link extends Element {
   compareParameter(parameter) {
     let comparesToParamter = false;
 
-    const singular = this.isSingular();
+    const bare = this.isBare();
 
-    if (singular) {
+    if (bare) {
       const parameterName = parameter.getName();
 
       if (parameterName !== null) {

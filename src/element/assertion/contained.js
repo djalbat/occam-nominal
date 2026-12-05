@@ -91,12 +91,12 @@ export default define(class ContainedAssertion extends Assertion {
 
     context.trace(`Validating the '${containedAssertionString}' contained assertion's term...`);
 
-    const termSingular = this.term.isSingular();
+    const termBare = this.term.isBare();
 
-    if (!termSingular) {
+    if (!termBare) {
       const termString = this.term.getString() ///
 
-      context.debug(`The '${termString}' term is not singular.`);
+      context.debug(`The '${termString}' term is not bare.`);
 
       return back();
     }
@@ -115,12 +115,12 @@ export default define(class ContainedAssertion extends Assertion {
 
     context.trace(`Validating the '${containedAssertionString}' contained assertion's statement...`);
 
-    const statementSingular = this.statement.isSingular();
+    const statementBare = this.statement.isBare();
 
-    if (!statementSingular) {
+    if (!statementBare) {
       const statementString = this.statement.getString() ///
 
-      context.debug(`The '${statementString}' statement is not singular.`);
+      context.debug(`The '${statementString}' statement is not bare.`);
 
       return back();
     }

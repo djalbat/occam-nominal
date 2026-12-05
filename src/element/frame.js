@@ -41,11 +41,11 @@ export default define(class Frame extends Element {
     return equalTo;
   }
 
-  isSingular() {
+  isUnassuming() {
     const frameNode = this.getFrameNode(),
-          singular = frameNode.isSingular();
+          unassuming = frameNode.isUnassuming();
 
-    return singular;
+    return unassuming;
   }
 
   matchFrameNode(frameNode) {

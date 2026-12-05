@@ -35,7 +35,7 @@ export default define(class SchemaAssertion extends Assertion {
     return schemaAssertionNode;
   }
 
-  isSingular() { return this.frame.isSingular(); }
+  isUnassuming() { return this.frame.isUnassuming(); }
 
   getAssumptions() { return this.frame.getAssumptions(); }
 

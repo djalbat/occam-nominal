@@ -149,12 +149,12 @@ export default define(class TermSubstitution extends Substitution {
 
     context.trace(`Validating the '${termSubstitutionString}' term substitution's target term...`);
 
-    const targetTermSingular = this.targetTerm.isSingular();
+    const targetTermBare = this.targetTerm.isBare();
 
-    if (!targetTermSingular) {
+    if (!targetTermBare) {
       const targetTermString = this.targetTerm.getString();
 
-      context.debug(`The '${targetTermString}' target term is not singular.`);
+      context.debug(`The '${targetTermString}' target term is not bare.`);
 
       return back();
     }

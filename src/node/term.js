@@ -6,12 +6,36 @@ import { NonTerminalNode } from "occam-languages";
 import { ARGUMENT_RULE_NAME, VARIABLE_RULE_NAME } from "../ruleNames";
 
 class TermNode extends NonTerminalNode {
+  isBare() {
+    let bare = false;
+
+    const simple = this.isSimple();
+
+    if (simple) {
+      bare = true;
+    }
+
+    return bare;
+  }
+
+  isSimple() {
+    let simple = false;
+
+    const variableNode = this.getVariableNode();
+
+    if (variableNode !== null) {
+      simple = true;
+    }
+
+    return simple;
+  }
+
   getVariableIdentifier() {
     let variableIdentifier = null;
 
-    const singular = this.isSingular();
+    const simple = this.isSimple();
 
-    if (singular) {
+    if (simple) {
       const variableNode = this.getVariableNode();
 
       variableIdentifier = variableNode.getVariableIdentifier();
@@ -20,35 +44,18 @@ class TermNode extends NonTerminalNode {
     return variableIdentifier;
   }
 
-  isSingular() {
-    let singular = false;
+  getSoleTermNode() {
+    let soleTermNode = null;
 
-    const singularVariableNode = this.getSingularVariableNode();
+    const soleArgumentNode = this.getSoleArgumenNode();
 
-    if (singularVariableNode !== null) {
-      singular = true;
+    if (soleArgumentNode !== null) {
+      const termNode = soleArgumentNode.getTermNode();
+
+      soleTermNode = termNode;  ///
     }
 
-    return singular;
-  }
-
-  getVariableNode() {
-    const singularVariableNode = this.getSingularVariableNode(),
-          variableNode = singularVariableNode;  //
-
-    return variableNode;
-  }
-
-  getSingularTermNode() {
-    let singularTermNode = null;
-
-    const singularArgumentNode = this.getSingularArgumentNode();
-
-    if (singularArgumentNode !== null) {
-      singularTermNode = singularArgumentNode.getSingularTermNode();
-    }
-
-    return singularTermNode;
+    return soleTermNode;
   }
 
   getVariableNodes() {
@@ -58,18 +65,18 @@ class TermNode extends NonTerminalNode {
     return variableNodes;
   }
 
-  getSingularArgumentNode() {
-    const ruleName = ARGUMENT_RULE_NAME,
-          singularArgumentNode = this.getSingularNodeByRuleName(ruleName);
+  getVariableNode() {
+    const ruleName = VARIABLE_RULE_NAME,
+          soleVariableNode = this.getNodeByRuleName(ruleName);
 
-    return singularArgumentNode;
+    return soleVariableNode;
   }
 
-  getSingularVariableNode() {
-    const ruleName = VARIABLE_RULE_NAME,
-          singularVariableNode = this.getSingularNodeByRuleName(ruleName);
+  getSoleArgumenNode() {
+    const ruleName = ARGUMENT_RULE_NAME,
+          soleArgumentNode = this.getSoleNodeByRuleName(ruleName);
 
-    return singularVariableNode;
+    return soleArgumentNode;
   }
 
   static fromRuleNameChildNodesPrecedenceAndOpacity(ruleName, childNodes, precedence, opacity) { return NonTerminalNode.fromRuleNameChildNodesPrecedenceAndOpacity(TermNode, ruleName, childNodes, precedence, opacity); }

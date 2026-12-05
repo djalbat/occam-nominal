@@ -41,8 +41,8 @@ export default class LiminalContext extends Context {
     return soleDerivedSubstitution;
   }
 
-  getSingularNonTrivialDerivedSubstitution() {
-    let singularNonTrivialDerivedSubstitution = null;
+  getSoleNonTrivialDerivedSubstitution() {
+    let soleNonTrivialDerivedSubstitution = null;
 
     const soleDerivedSubstitution = this.getSoleDerivedSubstitution();
 
@@ -50,11 +50,11 @@ export default class LiminalContext extends Context {
       const soleDerivedSubstitutionNonTrivial = soleDerivedSubstitution.isNonTrivial();
 
       if (soleDerivedSubstitutionNonTrivial) {
-        singularNonTrivialDerivedSubstitution = soleDerivedSubstitution;  ///
+        soleNonTrivialDerivedSubstitution = soleDerivedSubstitution;  ///
       }
     }
 
-    return singularNonTrivialDerivedSubstitution;
+    return soleNonTrivialDerivedSubstitution;
   }
 
   addSubstitution(substitution) {

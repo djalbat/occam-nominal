@@ -85,12 +85,12 @@ export default define(class DefinedAssertion extends Assertion {
 
     context.trace(`Validating the '${definedAssertionString}' defined assertion's term...`);
 
-    const termSingular = this.term.isSingular();
+    const termBare = this.term.isBare();
 
-    if (!termSingular) {
+    if (!termBare) {
       const termString = this.term.getString() ///
 
-      context.debug(`The '${termString}' term is not singular.`);
+      context.debug(`The '${termString}' term is not bare.`);
 
       return back();
     }

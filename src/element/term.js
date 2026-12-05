@@ -94,11 +94,11 @@ export default define(class Term extends Element {
     return grounded;
   }
 
-  isSingular() {
+  isBare() {
     const termNode = this.getTermNode(),
-          singular = termNode.isSingular();
+          bare = termNode.isBare();
 
-    return singular;
+    return bare;
   }
 
   isInitiallyGrounded(context) {
@@ -128,9 +128,9 @@ export default define(class Term extends Element {
   matchVariableNode(variableNode) {
     let variableNodeMatches = false;
 
-    const singular = this.isSingular();
+    const bare = this.isBare();
 
-    if (singular) {
+    if (bare) {
       const variableNodeA = variableNode; ///
 
       variableNode = this.getVariableNode();
@@ -157,9 +157,9 @@ export default define(class Term extends Element {
   compareParameter(parameter) {
     let comparesToParamter = false;
 
-    const singular = this.isSingular();
+    const bare = this.isBare();
 
-    if (singular) {
+    if (bare) {
       const parameterIdentifier = parameter.getIdentifier();
 
       if (parameterIdentifier !== null) {

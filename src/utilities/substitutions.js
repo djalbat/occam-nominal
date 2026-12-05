@@ -5,11 +5,11 @@ import { arrayUtilities } from "necessary";
 const { compress } = arrayUtilities;
 
 export function termFromTermAndSubstitutions(term, context) {
-  const termNode = term.getNode(),
-        termSingular = term.isSingular();
+  const termBare = term.isBare();
 
-  if (termSingular) {
-    const variableNode = termNode.getVariableNode(),
+  if (termBare) {
+    const termNode = term.getNode(),
+          variableNode = termNode.getVariableNode(),
           derivedSubstitution = context.findDerivedSubstitutionByVariableNode(variableNode);
 
     if (derivedSubstitution !== null) {
@@ -23,11 +23,11 @@ export function termFromTermAndSubstitutions(term, context) {
 }
 
 export function statementFromStatementAndSubstitutions(statement, context) {
-  const statementNode = statement.getNode(),
-        statementSingular = statement.isSingular();
+  const statementBare = statement.isBare();
 
-  if (statementSingular) {
-    const metavariableNode = statementNode.getMetavariableNode(),
+  if (statementBare) {
+    const statementNode = statement.getNode(),
+          metavariableNode = statementNode.getMetavariableNode(),
           derivedSubstitution = context.findDerivedSubstitutionByMetavariableNode(metavariableNode);
 
     if (derivedSubstitution !== null) {

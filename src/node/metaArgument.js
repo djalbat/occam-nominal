@@ -5,11 +5,11 @@ import { NonTerminalNode } from "occam-languages";
 import { STATEMENT_RULE_NAME } from "../ruleNames";
 
 export default class MetaArgumentNode extends NonTerminalNode {
-  getSingularStatementNode() {
+  getStatementNode() {
     const ruleName = STATEMENT_RULE_NAME,
-          singularStatementNode = this.getNodeByRuleName(ruleName);
+          statementNode = this.getNodeByRuleName(ruleName);
 
-    return singularStatementNode;
+    return statementNode;
   }
 
   static fromRuleNameChildNodesPrecedenceAndOpacity(ruleName, childNodes, precedence, opacity) { return NonTerminalNode.fromRuleNameChildNodesPrecedenceAndOpacity(MetaArgumentNode, ruleName, childNodes, precedence, opacity); }

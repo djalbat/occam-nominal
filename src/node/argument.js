@@ -19,12 +19,5 @@ export default class ArgumentNode extends NonTerminalNode {
     return typeNode;
   }
 
-  getSingularTermNode() {
-    const ruleName = TERM_RULE_NAME,
-          singularTermNode = this.getSingularNodeByRuleName(ruleName);
-
-    return singularTermNode;
-  }
-
   static fromRuleNameChildNodesPrecedenceAndOpacity(ruleName, childNodes, precedence, opacity) { return NonTerminalNode.fromRuleNameChildNodesPrecedenceAndOpacity(ArgumentNode, ruleName, childNodes, precedence, opacity); }
 }

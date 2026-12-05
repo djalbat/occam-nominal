@@ -1,8 +1,12 @@
 "use strict";
 
+import { arrayUtilities } from "necessary";
+
 import SubstitutionNode from "../../node/substitution";
 
 import { STATEMENT_RULE_NAME } from "../../ruleNames";
+
+const { first, last } = arrayUtilities;
 
 export default class StatementSubstitutionNode extends SubstitutionNode {
   isSolved() {
@@ -47,14 +51,16 @@ export default class StatementSubstitutionNode extends SubstitutionNode {
 
   getLastStatementNode() {
     const ruleName = STATEMENT_RULE_NAME,
-          lastStatementNode = this.getLastNodeByRuleName(ruleName);
+          statementNodes = this.getNodesByRuleName(ruleName),
+          lastStatementNode = last(statementNodes);
 
     return lastStatementNode;
   }
 
   getFirstStatementNode() {
     const ruleName = STATEMENT_RULE_NAME,
-          firstStatementNode = this.getFirstNodeByRuleName(ruleName);
+          statementNodes = this.getNodesByRuleName(ruleName),
+          firstStatementNode = first(statementNodes);
 
     return firstStatementNode;
   }

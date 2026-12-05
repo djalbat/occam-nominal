@@ -16,13 +16,13 @@ export default define(class BracketedConstructor extends Constructor {
   unifyTerm(term, state, context, forward, back) {
     return super.unifyTerm(term, context, (term, context, back) => {
       const termNode = term.getNode(),
-            singularTermNode = termNode.getSingularTermNode();
+            soleTermNode = termNode.getSoleTermNode();
 
-      if (singularTermNode === null) {
+      if (soleTermNode === null) {
         return back();
       }
 
-      const bracketlessTermNode = singularTermNode, ///
+      const bracketlessTermNode = soleTermNode, ///
             bracketlessTerm = termFromTermNode(bracketlessTermNode, context);
 
       return bracketlessTerm.validate(state, context, (bracketlessTerm, context, back) => {
