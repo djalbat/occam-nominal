@@ -94,11 +94,25 @@ export default define(class Term extends Element {
     return grounded;
   }
 
-  isBare() {
+  isSimple() {
     const termNode = this.getTermNode(),
-          bare = termNode.isBare();
+          simple = termNode.isSimple();
 
-    return bare;
+    return simple;
+  }
+
+  isComplex() {
+    const termNode = this.getTermNode(),
+          complex = termNode.isComplex();
+
+    return complex;
+  }
+
+  isCompound() {
+    const termNode = this.getTermNode(),
+          compound = termNode.isCompound();
+
+    return compound;
   }
 
   isInitiallyGrounded(context) {
@@ -128,9 +142,9 @@ export default define(class Term extends Element {
   matchVariableNode(variableNode) {
     let variableNodeMatches = false;
 
-    const bare = this.isBare();
+    const simple = this.isSimple();
 
-    if (bare) {
+    if (simple) {
       const variableNodeA = variableNode; ///
 
       variableNode = this.getVariableNode();
@@ -157,9 +171,9 @@ export default define(class Term extends Element {
   compareParameter(parameter) {
     let comparesToParamter = false;
 
-    const bare = this.isBare();
+    const simplex = this.isSimple();
 
-    if (bare) {
+    if (simplex) {
       const parameterIdentifier = parameter.getIdentifier();
 
       if (parameterIdentifier !== null) {

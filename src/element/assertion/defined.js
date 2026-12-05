@@ -85,12 +85,12 @@ export default define(class DefinedAssertion extends Assertion {
 
     context.trace(`Validating the '${definedAssertionString}' defined assertion's term...`);
 
-    const termBare = this.term.isBare();
+    const termSimple = this.term.isSimple();
 
-    if (!termBare) {
+    if (!termSimple) {
       const termString = this.term.getString() ///
 
-      context.debug(`The '${termString}' term is not bare.`);
+      context.debug(`The '${termString}' term is not simple.`);
 
       return back();
     }

@@ -5,9 +5,9 @@ import { arrayUtilities } from "necessary";
 const { compress } = arrayUtilities;
 
 export function termFromTermAndSubstitutions(term, context) {
-  const termBare = term.isBare();
+  const termSimple = term.isSimple();
 
-  if (termBare) {
+  if (termSimple) {
     const termNode = term.getNode(),
           variableNode = termNode.getVariableNode(),
           derivedSubstitution = context.findDerivedSubstitutionByVariableNode(variableNode);
@@ -23,9 +23,9 @@ export function termFromTermAndSubstitutions(term, context) {
 }
 
 export function statementFromStatementAndSubstitutions(statement, context) {
-  const statementBare = statement.isBare();
+  const statementSimple = statement.isSimple();
 
-  if (statementBare) {
+  if (statementSimple) {
     const statementNode = statement.getNode(),
           metavariableNode = statementNode.getMetavariableNode(),
           derivedSubstitution = context.findDerivedSubstitutionByMetavariableNode(metavariableNode);

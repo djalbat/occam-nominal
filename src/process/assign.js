@@ -68,9 +68,9 @@ function variableAssignmentFromTermAndType(term, type, context) {
     ///
   };
 
-  const termBare = term.isBare();
+  const termSimple = term.isSimple();
 
-  if (termBare) {
+  if (termSimple) {
     const termType = term.getType(),
           termTypeEqualToType = termType.isEqualTo(type),
           termTypeSuperTypeOfType = termType.isSuperTypeOf(type);

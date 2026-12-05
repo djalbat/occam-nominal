@@ -6,18 +6,6 @@ import { NonTerminalNode } from "occam-languages";
 import { ARGUMENT_RULE_NAME, VARIABLE_RULE_NAME } from "../ruleNames";
 
 class TermNode extends NonTerminalNode {
-  isBare() {
-    let bare = false;
-
-    const simple = this.isSimple();
-
-    if (simple) {
-      bare = true;
-    }
-
-    return bare;
-  }
-
   isSimple() {
     let simple = false;
 
@@ -28,6 +16,24 @@ class TermNode extends NonTerminalNode {
     }
 
     return simple;
+  }
+
+  isComplex() {
+    const complex = false;
+
+    return complex;
+  }
+
+  isCompound() {
+    let compound = false;
+
+    const variableNode = this.getVariableNode();
+
+    if (variableNode === null) {
+      compound = true;
+    }
+
+    return compound;
   }
 
   getVariableIdentifier() {

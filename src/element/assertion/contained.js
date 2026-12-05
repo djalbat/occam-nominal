@@ -91,12 +91,12 @@ export default define(class ContainedAssertion extends Assertion {
 
     context.trace(`Validating the '${containedAssertionString}' contained assertion's term...`);
 
-    const termBare = this.term.isBare();
+    const termSimple = this.term.isSimple();
 
-    if (!termBare) {
+    if (!termSimple) {
       const termString = this.term.getString() ///
 
-      context.debug(`The '${termString}' term is not bare.`);
+      context.debug(`The '${termString}' term is not simple.`);
 
       return back();
     }
@@ -114,16 +114,6 @@ export default define(class ContainedAssertion extends Assertion {
     const containedAssertionString = this.getString();  ///
 
     context.trace(`Validating the '${containedAssertionString}' contained assertion's statement...`);
-
-    const statementBare = this.statement.isBare();
-
-    if (!statementBare) {
-      const statementString = this.statement.getString() ///
-
-      context.debug(`The '${statementString}' statement is not bare.`);
-
-      return back();
-    }
 
     return this.statement.validate(state, context, (statement, context, back) => {
       this.statement = statement;

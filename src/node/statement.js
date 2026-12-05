@@ -17,32 +17,48 @@ import { TERM_RULE_NAME,
          STATEMENT_SUBSTITUTION_RULE_NAME } from "../ruleNames";
 
 class StatementNode extends NonTerminalNode {
-  isBare() {
-    let bare = false;
-
-    const simple = this.isSimple();
-
-    if (simple) {
-      const substitutionNode = this.getSubstitutionNode();
-
-      if (substitutionNode === null) {
-        bare = true;
-      }
-    }
-
-    return bare;
-  }
-
   isSimple() {
     let simple = false;
 
     const metavariableNode = this.getMetavariableNode();
 
     if (metavariableNode !== null) {
-      simple = true;
+      const substitutionNode = this.getSubstitutionNode();
+
+      if (substitutionNode === null) {
+        simple = true;
+      }
     }
 
     return simple;
+  }
+
+  isComplex() {
+    let complex = false;
+
+    const metavariableNode = this.getMetavariableNode();
+
+    if (metavariableNode !== null) {
+      const substitutionNode = this.getSubstitutionNode();
+
+      if (substitutionNode !== null) {
+        complex = true;
+      }
+    }
+
+    return complex;
+  }
+
+  isCompound() {
+    let compound = false;
+
+    const metavariableNode = this.getMetavariableNode();
+
+    if (metavariableNode === null) {
+      compound = true;
+    }
+
+    return compound;
   }
 
   getSubstitutionNode() {

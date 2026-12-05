@@ -59,6 +59,10 @@ export default define(class StatementSubstitution extends Substitution {
 
   isSimple() { return this.targetStatement.isSimple(); }
 
+  isComplex() { return this.targetStatement.isComplex(); }
+
+  isCompound() { return this.targetStatement.isCompound(); }
+
   getMetavariableNode() { return this.targetStatement.getMetavariableNode(); }
 
   matchMetavariableNode(metavariableNode) { return this.targetStatement.matchMetavariableNode(metavariableNode); }
@@ -191,12 +195,12 @@ export default define(class StatementSubstitution extends Substitution {
 
     context.trace(`Validating the '${statementSubstitutionString}' statement substitution's target statement...`);
 
-    const targetStatementBare = this.targetStatement.isBare();
+    const targetStatementCompound = this.targetStatement.isCompound();
 
-    if (!targetStatementBare) {
+    if (targetStatementCompound) {
       const targetStatementString = this.targetStatement.getString();
 
-      context.debug(`The '${targetStatementString}' target statement is not bare.`);
+      context.debug(`The '${targetStatementString}' target statement is compound.`);
 
       return back();
     }

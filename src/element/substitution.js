@@ -93,19 +93,6 @@ export default class Substitution extends Element {
     return equalTo;
   }
 
-  isSimple() {
-    const simple = true;
-
-    return simple;
-  }
-
-  isComplex() {
-    const simple = this.isSimple(),
-          complex = !simple;
-
-    return complex;
-  }
-
   isNonTrivial() {
     const trivial = this.isTrivial(),
           nonTrivlal = !trivial;

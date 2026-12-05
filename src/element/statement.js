@@ -82,25 +82,25 @@ export default define(class Statement extends Element {
     return equalTo;
   }
 
-  isBare() {
-    const statementNode = this.getStatementNode(),
-          bare = statementNode.isBare();
-
-    return  bare;
-  }
-
   isSimple() {
     const statementNode = this.getStatementNode(),
-      simple = statementNode.isSimple();
+          simple = statementNode.isSimple();
 
-    return  simple;
+    return simple;
   }
 
   isComplex() {
-    const bare = this.isBare(),
-          complex = !bare;
+    const statementNode = this.getStatementNode(),
+          complex = statementNode.isComplex();
 
     return complex;
+  }
+
+  isCompound() {
+    const statementNode = this.getStatementNode(),
+          compund = statementNode.isCompound();
+
+    return compund;
   }
 
   isTermContained(term, context) {

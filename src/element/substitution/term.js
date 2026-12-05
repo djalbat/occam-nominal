@@ -52,6 +52,12 @@ export default define(class TermSubstitution extends Substitution {
     return replacementNode;
   }
 
+  isSimple() { return this.targetTerm.isSimple(); }
+
+  isComplex() { return this.targetTerm.isComplex(); }
+
+  isCompound() { return this.targetTerm.isCompound(); }
+
   getVariableNode() { return this.targetTerm.getVariableNode(); }
 
   isTrivial() {
@@ -149,12 +155,12 @@ export default define(class TermSubstitution extends Substitution {
 
     context.trace(`Validating the '${termSubstitutionString}' term substitution's target term...`);
 
-    const targetTermBare = this.targetTerm.isBare();
+    const targetTermCompound = this.targetTerm.isCompound();
 
-    if (!targetTermBare) {
+    if (targetTermCompound) {
       const targetTermString = this.targetTerm.getString();
 
-      context.debug(`The '${targetTermString}' target term is not bare.`);
+      context.debug(`The '${targetTermString}' target term is compound.`);
 
       return back();
     }
