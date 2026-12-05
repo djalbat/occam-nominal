@@ -7,6 +7,7 @@ import { TERM_RULE_NAME,
          FRAME_RULE_NAME,
          EQUALITY_RULE_NAME,
          METAVARIABLE_RULE_NAME,
+         META_ARGUMENT_RULE_NAME,
          TYPE_ASSERTION_RULE_NAME,
          DEFINED_ASSERTION_RULE_NAME,
          TERM_SUBSTITUTION_RULE_NAME,
@@ -68,6 +69,18 @@ class StatementNode extends NonTerminalNode {
     return substitutionNode;
   }
 
+  getSoleStatementNode() {
+    let soleStatementNode = null;
+
+    const soleMetaArgumentNode = this.getSoleMetaArgumentNode();
+
+    if (soleMetaArgumentNode !== null) {
+      soleStatementNode = soleMetaArgumentNode.getStatementNode();
+    }
+
+    return soleStatementNode;
+  }
+
   getTermNodes() {
     const ruleName = TERM_RULE_NAME,
           termNodes = this.getDescendantNodesByRuleName(ruleName);
@@ -89,6 +102,13 @@ class StatementNode extends NonTerminalNode {
     return equalityNode;
   }
 
+  getMetavariableNode() {
+    const ruleName = METAVARIABLE_RULE_NAME,
+          metavariableNode = this.getNodeByRuleName(ruleName);
+
+    return metavariableNode;
+  }
+
   getTypeAssertionNode() {
     const ruleName = TYPE_ASSERTION_RULE_NAME,
           typeAssertionNode = this.getNodeByRuleName(ruleName);
@@ -108,6 +128,13 @@ class StatementNode extends NonTerminalNode {
           termSubstitutionNode = this.getNodeByRuleName(ruleName);
 
     return termSubstitutionNode;
+  }
+
+  getSoleMetaArgumentNode() {
+    const ruleName = META_ARGUMENT_RULE_NAME,
+          soleArgumentNode = this.getSoleNodeByRuleName(ruleName);
+
+    return soleArgumentNode;
   }
 
   getSubproofAssertionNode() {
@@ -136,25 +163,6 @@ class StatementNode extends NonTerminalNode {
           signatureAssertionNode = this.getNodeByRuleName(ruleName);
 
     return signatureAssertionNode;
-  }
-
-  getSoleStatementNode() {
-    let soleStatementNode = null;
-
-    const soleMetaArgumentNode = this.getSoleMetaArgumentNode();
-
-    if (soleMetaArgumentNode !== null) {
-      soleStatementNode = soleMetaArgumentNode.getStatementNode();
-    }
-
-    return soleStatementNode;
-  }
-
-  getMetavariableNode() {
-    const ruleName = METAVARIABLE_RULE_NAME,
-          metavariableNode = this.getNodeByRuleName(ruleName);
-
-    return metavariableNode;
   }
 
   getStatementSubstitutionNode() {
