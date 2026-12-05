@@ -5,8 +5,8 @@ import { NonTerminalNode } from "occam-languages";
 import { ASSUMPTION_RULE_NAME, METAVARIABLE_RULE_NAME } from "../ruleNames";
 
 export default class FrameNode extends NonTerminalNode {
-  isSingular() {
-    let singular = false;
+  isUnassuming() {
+    let unassuming = false;
 
     const metavariableNode = this.getMetavariableNode();
 
@@ -15,11 +15,11 @@ export default class FrameNode extends NonTerminalNode {
             assumptionNodesLength = assumptionNodes.length;
 
       if (assumptionNodesLength === 0) {
-        singular = true;
+        unassuming = true;
       }
     }
 
-    return singular;
+    return unassuming;
   }
 
   getAssumptionNodes() {
