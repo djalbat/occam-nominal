@@ -201,20 +201,25 @@ export default define(class DefinedAssertion extends Assertion {
 });
 
 function isVariableDefined(variable, context) {
+  let variableDefined = false;
+
   const equivalences = context.getEquivalences(),
         groundedTerms = [],
         definedVariables = [];
 
   separateGroundedTermsAndDefinedVariables(equivalences, groundedTerms, definedVariables, context);
 
-  const variableMatchesDefinedVariable = definedVariables.some((definedVariable) => {
-          const definedVariableEqualToVariable = definedVariable.isEqualTo(variable);
+  const variableEqualToDefinedVariable = definedVariables.some((definedVariable) => {
+          const variableEqualToDefinedVariable = variable.isEqualTo(definedVariable);
 
-          if (definedVariableEqualToVariable === variable) {
+          if (variableEqualToDefinedVariable) {
             return true;
           }
-        }),
-        variableDefined = variableMatchesDefinedVariable; ///
+        });
+
+  if (variableEqualToDefinedVariable) {
+    variableDefined = true;
+  }
 
   return variableDefined;
 }

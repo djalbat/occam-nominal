@@ -64,18 +64,18 @@ class TermNode extends NonTerminalNode {
     return soleTermNode;
   }
 
-  getVariableNodes() {
-    const ruleName = VARIABLE_RULE_NAME,
-          variableNodes = this.getNodesByRuleName(ruleName);
-
-    return variableNodes;
-  }
-
   getVariableNode() {
     const ruleName = VARIABLE_RULE_NAME,
           soleVariableNode = this.getNodeByRuleName(ruleName);
 
     return soleVariableNode;
+  }
+
+  getVariableNodes() {
+    const ruleName = VARIABLE_RULE_NAME,
+          variableNodes = this.getDescendantNodesByRuleName(ruleName);
+
+    return variableNodes;
   }
 
   getSoleArgumenNode() {

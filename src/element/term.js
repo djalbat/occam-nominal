@@ -1,6 +1,5 @@
 "use strict";
 
-import { arrayUtilities } from "necessary";
 import { Element, breakPointUtilities, continuationUtilities } from "occam-languages";
 
 import { define } from "../elements";
@@ -11,8 +10,7 @@ import { unifyTermIntrinsically } from "../process/unify";
 import { validateTerms, validateTermAsVariable } from "../process/validation";
 import { typeFromJSON, typeToTypeJSON, provisionalFromJSON, provisionalToProvisionalJSON } from "../utilities/json";
 
-const { filter } = arrayUtilities,
-      { exists } = continuationUtilities,
+const { exists } = continuationUtilities,
       { unbreakable } = breakPointUtilities;
 
 export default define(class Term extends Element {
@@ -75,25 +73,6 @@ export default define(class Term extends Element {
     return equalTo;
   }
 
-  isGrounded(definedVariables, context) {
-    const term  = this, ///
-          variables = variablesFromTerm(term, context);
-
-    filter(variables, (variable) => {
-      const definedVariablesIncludesVariable = definedVariables.includes(variable);
-
-      if (!definedVariablesIncludesVariable) {
-        return true;
-      }
-    });
-
-    const undefinedVariables = variables, ///
-          undefinedVariablesLength = undefinedVariables.length,
-          grounded = (undefinedVariablesLength <= 1);
-
-    return grounded;
-  }
-
   isSimple() {
     const termNode = this.getTermNode(),
           simple = termNode.isSimple();
@@ -113,6 +92,26 @@ export default define(class Term extends Element {
           compound = termNode.isCompound();
 
     return compound;
+  }
+
+  isGrounded(definedVariables, context) {
+    const term  = this, ///
+          variables = variablesFromTerm(term, context),
+          grounded = variables.every((variable) => {
+            const variableEqualToDefinedVariable = definedVariables.some((definedVariable) => {
+              const variableEqualToDefinedVariable = variable.isEqualTo(definedVariable);
+
+              if (variableEqualToDefinedVariable) {
+                return true;
+              }
+            });
+
+            if (variableEqualToDefinedVariable) {
+              return true;
+            }
+          });
+
+    return grounded;
   }
 
   isInitiallyGrounded(context) {

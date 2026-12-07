@@ -120,9 +120,15 @@ function definedVariablesFromGroundedTerms(groundedTerms, definedVariables, cont
           variables = variablesFromTerm(term, context);
 
     variables.forEach((variable) => {
-      const definedVariablesIncludesTermVariable = definedVariables.includes(variable);
+      const variableEqualToDefinedVariable = definedVariables.some((definedVariable) => {
+        const variableEqualToDefinedVariable = variable.isEqualTo(definedVariable);
 
-      if (!definedVariablesIncludesTermVariable) {
+        if (variableEqualToDefinedVariable) {
+          return true;
+        }
+      });
+
+      if (!variableEqualToDefinedVariable) {
         const definedVariable = variable;  ///
 
         definedVariables.push(definedVariable);
