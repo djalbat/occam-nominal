@@ -1,7 +1,7 @@
 {
   "name": "occam-nominal",
   "author": "James Smith",
-  "version": "1.0.775",
+  "version": "1.0.776",
   "license": "MIT, Anti-996",
   "homepage": "https://github.com/djalbat/occam-nominal",
   "description": "Occam's Nominal language.",
@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "necessary": "^17.7.2",
-    "occam-furtle": "^3.0.667",
-    "occam-languages": "^3.0.172",
+    "occam-furtle": "^3.0.668",
+    "occam-languages": "^3.0.173",
     "occam-query": "^4.1.293"
   },
   "devDependencies": {
@@ -26,9 +26,9 @@
     "juxtapose": "^4.0.147",
     "lively-cli": "^3.0.3",
     "occam-lexers": "^24.0.22",
-    "occam-model": "^1.0.652",
+    "occam-model": "^1.0.654",
     "occam-parsers": "^24.0.92",
-    "occam-server": "^7.0.152",
+    "occam-server": "^7.0.153",
     "watchful-cli": "^1.7.102"
   },
   "scripts": {
