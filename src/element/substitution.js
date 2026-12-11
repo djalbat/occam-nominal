@@ -175,12 +175,9 @@ export default class Substitution extends Element {
     return substitution;
   }
 
-  commit(generalContext, specificContext) {
-    const recursive = true;
-
-    generalContext = generalContext.commit(recursive);
-
-    specificContext = specificContext.commit(recursive);
+  flatten(generalContext, specificContext) {
+    generalContext = generalContext.flatten();
+    specificContext = specificContext.flatten();
 
     const contexts = [
       generalContext,
