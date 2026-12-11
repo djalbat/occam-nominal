@@ -174,7 +174,7 @@ export default define(class StatementSubstitution extends Substitution {
           validateTargetStatement,
           validateReplacementStatement
         ], state, context, generalContext, specificContext, (state, context, generalContext, specificContext) => {
-          this.flatten(generalContext, specificContext);
+          this.compress(generalContext, specificContext);
 
           return forward(back);
         }, back);

@@ -175,9 +175,10 @@ export default class Substitution extends Element {
     return substitution;
   }
 
-  flatten(generalContext, specificContext) {
-    generalContext = generalContext.flatten();
-    specificContext = specificContext.flatten();
+  compress(generalContext, specificContext) {
+    generalContext = generalContext.compress();
+
+    specificContext = specificContext.compress();
 
     const contexts = [
       generalContext,

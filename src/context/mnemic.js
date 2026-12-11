@@ -752,10 +752,10 @@ export default class MnemicContext extends Context {
     this.procedureReferences = procedureReferencesFromJSON(json, context);
   }
 
-  commit() {
+  compress() {
     const context = this;
 
-    context.debug(`Committed the mnemic context.`);
+    context.debug(`Compressed the mnemic context.`);
 
     return context;
   }

@@ -134,7 +134,7 @@ export default define(class TermSubstitution extends Substitution {
           validateTargetTerm,
           validateReplacementTerm
         ], state, context, generalContext, specificContext, (state, context, generalContext, specificContext) => {
-          this.flatten(generalContext, specificContext);
+          this.compress(generalContext, specificContext);
 
           return forward(back);
         }, back);
