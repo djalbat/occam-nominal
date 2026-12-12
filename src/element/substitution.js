@@ -176,9 +176,9 @@ export default class Substitution extends Element {
   }
 
   compress(generalContext, specificContext) {
-    generalContext = generalContext.compress();
+    generalContext = generalContext.compress(); ///
 
-    specificContext = specificContext.compress();
+    specificContext = specificContext.compress(); ///
 
     const contexts = [
       generalContext,
