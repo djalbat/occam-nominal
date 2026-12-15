@@ -4,7 +4,7 @@ import { arrayUtilities } from "necessary";
 
 import { variablesFromTerm } from "../utilities/equivalence";
 
-const { compress } = arrayUtilities;
+const { first, compress } = arrayUtilities;
 
 export function getDefinedVariables(context) {
   const definedVariables = [];
@@ -35,29 +35,6 @@ function getDefinedVariablesPass(definedVariables, context) {
   return changed;
 }
 
-function definedVariablesFromGroundedTerms(groundedTerms, definedVariables, context) {
-  groundedTerms.forEach((groundedTerm) => {
-    const term = groundedTerm,  ///
-          variables = variablesFromTerm(term, context);
-
-    variables.forEach((variable) => {
-      const variableEqualToDefinedVariable = definedVariables.some((definedVariable) => {
-        const variableEqualToDefinedVariable = variable.isEqualTo(definedVariable);
-
-        if (variableEqualToDefinedVariable) {
-          return true;
-        }
-      });
-
-      if (!variableEqualToDefinedVariable) {
-        const definedVariable = variable;  ///
-
-        definedVariables.push(definedVariable);
-      }
-    });
-  });
-}
-
 function getGroundedTerms(definedVariables, context) {
   const groundedTerms = [],
         equivalences = context.getEquivalences();
@@ -66,17 +43,61 @@ function getGroundedTerms(definedVariables, context) {
     equivalence.getGroundedTerms(definedVariables, groundedTerms, context);
   });
 
-  compressTerms(groundedTerms);
+  compress(groundedTerms, (groundedTermA, groundedTermB) => {
+    const groundedTermAEqualToGroundedTermB = groundedTermA.isEqualTo(groundedTermB);
+
+    if (!groundedTermAEqualToGroundedTermB) {
+      return true;
+    }
+  });
 
   return groundedTerms;
 }
 
-function compressTerms(terms) {
-  compress(terms, (termA, termB) => {
-    const termAEqualToTermB = termA.isEqualTo(termB);
+function definedVariablesFromGroundedTerms(groundedTerms, definedVariables, context) {
+  groundedTerms.forEach((groundedTerm) => {
+    const term = groundedTerm,  ///
+          undefinedVariables = undefinedVariablesFromTermAndDefinedVariables(term, definedVariables, context),
+          undefinedVariablesLength = undefinedVariables.length;
 
-    if (!termAEqualToTermB) {
+    if (undefinedVariablesLength === 1) {
+      const firstUndefinedVariable = first(undefinedVariables),
+            definedVariable = firstUndefinedVariable; ///
+
+      definedVariables.push(definedVariable);
+    }
+  });
+}
+
+function undefinedVariablesFromTermAndDefinedVariables(term, definedVariables, context) {
+  const variables = variablesFromTerm(term, context),
+        undefinedVariables = variables.filter((variable) => {
+          const variableUndefined = isVariableUndefined(variable, definedVariables);
+
+          if (variableUndefined) {
+            return true;
+          }
+        });
+
+  compress(undefinedVariables, (undefinedVariableA, undefinedVariableB) => {
+    const undefinedVariableAEqualToUndefinedVariableB = undefinedVariableA.isEqualTo(undefinedVariableB);
+
+    if (!undefinedVariableAEqualToUndefinedVariableB) {
       return true;
     }
   });
+
+  return undefinedVariables;
+}
+
+function isVariableUndefined(variable, definedVariables) {
+  const variableUndefined = definedVariables.every((definedVariable) => {
+    const variableEqualToDefinedVariable = variable.isEqualTo(definedVariable);
+
+    if (!variableEqualToDefinedVariable) {
+      return true;
+    }
+  });
+
+  return variableUndefined;
 }
