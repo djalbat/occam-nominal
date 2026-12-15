@@ -12,7 +12,7 @@ import { getNarrowestTypes } from "../utilities/equality";
 import { stripBracketsFromTerm } from "../utilities/brackets";
 import { equivalenceStringFromTerms } from "../utilities/string";
 
-const { first, second, compress } = arrayUtilities;
+const { push, first, second, compress } = arrayUtilities;
 
 export default define(class Equivalence extends Element {
   constructor(context, string, node, breakPoint, terms, types) {
@@ -30,59 +30,16 @@ export default define(class Equivalence extends Element {
     return this.types;
   }
 
-  getGroundedTerms(definedVariables, groundedTerms, context) {
-    this.terms.forEach((term) => {
+  isGrounded(definedVariables, context) {
+    const grounded = this.terms.some((term) => {
       const termGrounded = term.isGrounded(definedVariables, context);
 
       if (termGrounded) {
-        const termMatchesGroundedTerm = groundedTerms.some((groundedTerm) => {
-          const groundedTermNode = groundedTerm.getNode(),
-                groundedTermNodeMatches = term.matchTermNode(groundedTermNode);
-
-          if (groundedTermNodeMatches) {
-            return true;
-          }
-        })
-
-        if (!termMatchesGroundedTerm) {
-          const groundedTerm = term;
-
-          groundedTerms.push(groundedTerm);
-        }
+        return true;
       }
     });
-  }
 
-  getInitiallyGroundedTerms(context) {
-    const initiallyGroundedTerms = this.terms.reduce((initiallyGroundedTerms, term) => {
-      const termInitiallyGrounded = term.isInitiallyGrounded(context);
-
-      if (termInitiallyGrounded) {
-        const initiallyGroundedTerm = term; ///
-
-        initiallyGroundedTerms.push(initiallyGroundedTerm);
-      }
-
-      return initiallyGroundedTerms;
-    }, []);
-
-    return initiallyGroundedTerms;
-  }
-
-  getImplicitlyGroundedTerms(definedVariables, context) {
-    const implicitlyGroundedTerms = this.terms.reduce((implicitlyGroundedTerms, term) => {
-      const termImplicitlyGrounded = term.isImplicitlyGrounded(definedVariables, context);
-
-      if (termImplicitlyGrounded) {
-        const implicitlyGroundedTerm = term; ///
-
-        implicitlyGroundedTerms.push(implicitlyGroundedTerm);
-      }
-
-      return implicitlyGroundedTerms;
-    }, []);
-
-    return implicitlyGroundedTerms;
+    return grounded;
   }
 
   isDisjointFrom(equivalence) {
@@ -97,20 +54,14 @@ export default define(class Equivalence extends Element {
     return disjointFrom;
   }
 
-  isInitiallyGrounded(context) {
-    const initiallyGroundedTerms = this.getInitiallyGroundedTerms(context),
-          initiallyGroundedTermsLength = initiallyGroundedTerms.length,
-          initiallyGrounded = (initiallyGroundedTermsLength > 0);
+  getGroundedTerms(definedVariables, groundedTerms, context) {
+    const grounded = this.isGrounded(definedVariables, context);
 
-    return initiallyGrounded;
-  }
+    if (!grounded) {
+      return;
+    }
 
-  isImplicitlyGrounded(definedVariables, context) {
-    const implicitlyGroundedTerms = this.getImplicitlyGroundedTerms(definedVariables, context),
-          implicitlyGroundedTermsLength = implicitlyGroundedTerms.length,
-          implicitlyGrounded = (implicitlyGroundedTermsLength > 0);
-
-    return implicitlyGrounded;
+    push(groundedTerms, this.terms);
   }
 
   equateTerm(term) {

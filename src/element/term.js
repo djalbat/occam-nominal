@@ -114,22 +114,6 @@ export default define(class Term extends Element {
     return grounded;
   }
 
-  isInitiallyGrounded(context) {
-    const term  = this, ///
-          variables = variablesFromTerm(term, context),
-          variablesLength = variables.length,
-          initiallyGrounded = (variablesLength === 0);
-
-    return initiallyGrounded;
-  }
-
-  isImplicitlyGrounded(definedVariables, context) {
-    const grounded = this.isGrounded(definedVariables, context),
-          implicitlyGrounded = grounded;  ///
-
-    return implicitlyGrounded;
-  }
-
   matchTermNode(termNode) {
     const node = termNode, ///
           nodeMatches = this.matchNode(node),

@@ -4,7 +4,7 @@ import { arrayUtilities } from "necessary";
 
 import Context from "../context";
 
-import { mergeEquivalences, separateGroundedTermsAndDefinedVariables } from "../utilities/equivalences";
+import { mergeEquivalences } from "../utilities/equivalences";
 
 const { last, push, clear } = arrayUtilities;
 
@@ -282,27 +282,6 @@ class TemenicContext extends Context {
           declaredVariablePresent = (declaredVariable !== null);
 
     return declaredVariablePresent;
-  }
-
-  isTermGrounded(term) {
-    const context = this, ///
-          equivalences = this.getEquivalences(),
-          groundedTerms = [],
-          definedVariables = [];
-
-    separateGroundedTermsAndDefinedVariables(equivalences, groundedTerms, definedVariables, context);
-
-    const termMatchesGroundedTerm = groundedTerms.some((groundedTerm) => {
-            const groundedTermNode = groundedTerm.getNode(),
-                  groundedTermNodeMatches = term.matchTermNode(groundedTermNode);
-
-            if (groundedTermNodeMatches) {
-              return true;
-            }
-          }),
-          termGrounded = termMatchesGroundedTerm; ///
-
-    return termGrounded;
   }
 
   static fromNothing(context) {

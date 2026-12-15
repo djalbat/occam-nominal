@@ -6,11 +6,11 @@ import Assertion from "../assertion";
 
 import { define } from "../../elements";
 import { instantiate } from "../../utilities/context";
+import { getDefinedVariables } from "../../utilities/variables";
 import { isDerived, isDeclared } from "../../utilities/state";
 import { instantiateDefinedAssertion } from "../../process/instantiate";
 import { termFromTermAndSubstitutions } from "../../utilities/substitutions";
 import { definedAssertionFromStatementNode } from "../../utilities/element";
-import { separateGroundedTermsAndDefinedVariables } from "../../utilities/equivalences";
 
 const { unbreakable } = breakPointUtilities,
       { all, exists } = continuationUtilities;
@@ -203,13 +203,8 @@ export default define(class DefinedAssertion extends Assertion {
 function isVariableDefined(variable, context) {
   let variableDefined = false;
 
-  const equivalences = context.getEquivalences(),
-        groundedTerms = [],
-        definedVariables = [];
-
-  separateGroundedTermsAndDefinedVariables(equivalences, groundedTerms, definedVariables, context);
-
-  const variableEqualToDefinedVariable = definedVariables.some((definedVariable) => {
+  const definedVariables = getDefinedVariables(context),
+        variableEqualToDefinedVariable = definedVariables.some((definedVariable) => {
           const variableEqualToDefinedVariable = variable.isEqualTo(definedVariable);
 
           if (variableEqualToDefinedVariable) {
